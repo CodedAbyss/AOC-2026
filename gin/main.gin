@@ -1,0 +1,31 @@
+@use io.gin
+@use arr.gin
+
+parse n l = l ? []   | []
+                x:xs | x ? '0'..'9' | parse (10*n + x-'0') xs
+                           _        | n ? 0 | parse 0 xs
+                                          _ | n:(parse 0 xs)
+
+void _zui_qsort(u64 *nums, i32 count) {
+    if (count < 2) return;
+    // the median should generally be in the center as most widgets will have the same zindex
+    SWAP(u64, nums[0], nums[count / 2]);
+    u64 pivot = nums[0];
+    i32 i = 1, j = count - 1;
+    do {
+        while (nums[i] <= pivot && i < j) i++;
+        while (nums[j] > pivot && i <= j) j--;
+        if (j <= i) i = 0;
+        SWAP(u64, nums[i], nums[j]);
+    } while (i);
+    _zui_qsort(nums, j++);
+    _zui_qsort(nums + j, count - j);
+}
+
+qsort p l r = 
+
+
+main = 
+  nums = arr-of (parse 0 (io-read "input.txt"))
+
+

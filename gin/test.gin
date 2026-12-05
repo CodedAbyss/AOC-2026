@@ -1,0 +1,5 @@
+
+fact n = | 0 -> 1
+         | N -> N * fact N-1
+
+main = 
